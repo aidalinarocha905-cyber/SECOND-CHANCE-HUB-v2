@@ -141,8 +141,6 @@ local Scripts = {
         name = "Funky Friday Auto Play Propio",
         url = "https://raw.githubusercontent.com/aidalinarocha905-cyber/Funky-friday-/main/Funky%20friday%20auto%20play"
     },
-
-    -- NUEVO PACK R15 + EMOTES V2
     {
         name = "Pack R15 + emote v2",
         url = "https://scriptblox.com/raw/Universal-Script-Vexro-Emote-Player-V5-40K-Emotes-Keyless-223228"
@@ -181,6 +179,8 @@ local function ExecuteScript(scriptData)
     })
 end
 
+-- PESTAÑAS PRINCIPALES
+
 local UniversalTab = Window:CreateTab(
     "Universal",
     4483362458
@@ -195,6 +195,13 @@ local TSBTab = Window:CreateTab(
     "The Strongest Battlegrounds",
     4483362458
 )
+
+local ReanimateTab = Window:CreateTab(
+    "Reanimate",
+    4483362458
+)
+
+-- UNIVERSAL Y GAMES
 
 for i, scriptData in ipairs(Scripts) do
     local tab =
@@ -245,6 +252,35 @@ for i, scriptData in ipairs(TSB_Scripts) do
         end
     })
 end
+
+-- REANIMATE
+
+local ReanimateScripts = {
+    {
+        name = "Reanimate Modded",
+        url = nil
+    }
+}
+
+for i, scriptData in ipairs(ReanimateScripts) do
+    ReanimateTab:CreateButton({
+        Name = string.format(
+            "%02d | %s",
+            i,
+            scriptData.name
+        ),
+
+        Callback = function()
+            Rayfield:Notify({
+                Title = "Reanimate Modded",
+                Content = "Requiere verificar el código antes de ejecutarlo.",
+                Duration = 5
+            })
+        end
+    })
+end
+
+-- HUB LOADED
 
 Rayfield:Notify({
     Title = "SECOND CHANCE HUB",
